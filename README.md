@@ -3,9 +3,8 @@
 
 Tugas Proyek Perangkat Lunak (Framework Laravel) - **Kelompok 5**
 
-**Link Repository:** https://github.com/khairulmunandar/personal-task-manager
 
----
+[![Kunjungi Website](https://img.shields.io/badge/Kunjungi-Website-2563EB?style=for-the-badge)](https://task-manager.is-great.net/)
 
 ## 1. Anggota Kelompok
 
