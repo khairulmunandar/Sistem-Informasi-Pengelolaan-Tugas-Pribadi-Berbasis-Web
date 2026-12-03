@@ -6,11 +6,19 @@
 @section('content')
 <div class="row justify-content-center">
     <div class="col-lg-6">
-        <div class="card border shadow-sm">
-            <div class="card-header bg-white fw-semibold">
-                Form Edit Kategori
+        <div class="card app-card">
+            <div class="card-header d-flex align-items-center gap-2">
+                <span class="d-inline-flex align-items-center justify-content-center rounded-3 bg-warning bg-opacity-10 text-warning"
+                      style="width: 34px; height: 34px;">
+                    <i class="bi bi-pencil-square"></i>
+                </span>
+                <div>
+                    <div class="fw-bold text-dark">Form Edit Kategori</div>
+                    <small class="text-muted">Perbarui nama atau keterangan kategori</small>
+                </div>
             </div>
-            <div class="card-body">
+
+            <div class="card-body p-3 p-sm-4">
                 <form action="{{ route('categories.update', $category) }}" method="POST">
                     @csrf
                     @method('PUT')
@@ -25,7 +33,7 @@
                         @enderror
                     </div>
 
-                    <div class="mb-3">
+                    <div class="mb-4">
                         <label for="description" class="form-label">Deskripsi</label>
                         <textarea id="description" name="description" rows="3"
                                   class="form-control @error('description') is-invalid @enderror">{{ old('description', $category->description) }}</textarea>
@@ -34,12 +42,12 @@
                         @enderror
                     </div>
 
-                    <div class="d-flex justify-content-between">
-                        <a href="{{ route('categories.index') }}" class="btn btn-secondary">
-                            <i class="bi bi-arrow-left"></i> Batal
+                    <div class="d-flex flex-wrap justify-content-between gap-2 pt-3 border-top">
+                        <a href="{{ route('categories.index') }}" class="btn btn-outline-secondary">
+                            Batal
                         </a>
-                        <button type="submit" class="btn btn-primary">
-                            <i class="bi bi-save"></i> Perbarui Kategori
+                        <button type="submit" class="btn btn-primary px-4">
+                            <i class="bi bi-save me-1"></i> Perbarui Kategori
                         </button>
                     </div>
                 </form>

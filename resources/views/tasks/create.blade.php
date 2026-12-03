@@ -6,15 +6,26 @@
 @section('content')
 <div class="row justify-content-center">
     <div class="col-lg-8">
-        <div class="card border shadow-sm">
-            <div class="card-header bg-white fw-semibold">
-                Form Tambah Tugas
+        <div class="card app-card">
+            <div class="card-header d-flex align-items-center gap-2">
+                <span class="d-inline-flex align-items-center justify-content-center rounded-3 bg-primary bg-opacity-10 text-primary"
+                      style="width: 34px; height: 34px;">
+                    <i class="bi bi-plus-square-fill"></i>
+                </span>
+                <div>
+                    <div class="fw-bold text-dark">Form Tambah Tugas</div>
+                    <small class="text-muted">Lengkapi informasi tugas pribadi Anda di bawah ini</small>
+                </div>
             </div>
-            <div class="card-body">
+
+            <div class="card-body p-3 p-sm-4">
                 @if ($categories->isEmpty())
-                    <div class="alert alert-warning">
-                        Anda belum memiliki kategori. Silakan
-                        <a href="{{ route('categories.create') }}">tambah kategori terlebih dahulu</a>.
+                    <div class="alert alert-warning d-flex align-items-center gap-2">
+                        <i class="bi bi-exclamation-circle-fill"></i>
+                        <div>
+                            Anda belum memiliki kategori. Silakan
+                            <a href="{{ route('categories.create') }}" class="fw-semibold">tambah kategori terlebih dahulu</a>.
+                        </div>
                     </div>
                 @endif
 
@@ -25,6 +36,7 @@
                         <label for="title" class="form-label">Judul Tugas <span class="text-danger">*</span></label>
                         <input type="text" id="title" name="title"
                                class="form-control @error('title') is-invalid @enderror"
+                               placeholder="Contoh: Menyusun laporan proyek mingguan"
                                value="{{ old('title') }}" required>
                         @error('title')
                             <div class="invalid-feedback">{{ $message }}</div>
@@ -34,7 +46,8 @@
                     <div class="mb-3">
                         <label for="description" class="form-label">Deskripsi Tugas</label>
                         <textarea id="description" name="description" rows="3"
-                                  class="form-control @error('description') is-invalid @enderror">{{ old('description') }}</textarea>
+                                  class="form-control @error('description') is-invalid @enderror"
+                                  placeholder="Tambahkan catatan atau detail langkah pengerjaan (opsional)">{{ old('description') }}</textarea>
                         @error('description')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
@@ -71,7 +84,7 @@
                         </div>
                     </div>
 
-                    <div class="row g-3 mb-3">
+                    <div class="row g-3 mb-4">
                         <div class="col-md-4">
                             <label for="start_date" class="form-label">Tanggal Mulai</label>
                             <input type="date" id="start_date" name="start_date"
@@ -112,12 +125,12 @@
                         </div>
                     </div>
 
-                    <div class="d-flex justify-content-between pt-2">
-                        <a href="{{ route('tasks.index') }}" class="btn btn-secondary">
-                            <i class="bi bi-arrow-left"></i> Kembali
+                    <div class="d-flex flex-wrap justify-content-between gap-2 pt-3 border-top">
+                        <a href="{{ route('tasks.index') }}" class="btn btn-outline-secondary">
+                            Kembali
                         </a>
-                        <button type="submit" class="btn btn-primary">
-                            <i class="bi bi-save"></i> Simpan Tugas
+                        <button type="submit" class="btn btn-primary px-4">
+                            <i class="bi bi-save me-1"></i> Simpan Tugas
                         </button>
                     </div>
                 </form>

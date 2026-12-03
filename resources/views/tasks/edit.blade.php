@@ -6,11 +6,19 @@
 @section('content')
 <div class="row justify-content-center">
     <div class="col-lg-8">
-        <div class="card border shadow-sm">
-            <div class="card-header bg-white fw-semibold">
-                Form Edit Tugas
+        <div class="card app-card">
+            <div class="card-header d-flex align-items-center gap-2">
+                <span class="d-inline-flex align-items-center justify-content-center rounded-3 bg-warning bg-opacity-10 text-warning"
+                      style="width: 34px; height: 34px;">
+                    <i class="bi bi-pencil-square"></i>
+                </span>
+                <div>
+                    <div class="fw-bold text-dark">Form Edit Tugas</div>
+                    <small class="text-muted">Perbarui informasi dan progres tugas Anda</small>
+                </div>
             </div>
-            <div class="card-body">
+
+            <div class="card-body p-3 p-sm-4">
                 <form action="{{ route('tasks.update', $task) }}" method="POST">
                     @csrf
                     @method('PUT')
@@ -65,7 +73,7 @@
                         </div>
                     </div>
 
-                    <div class="row g-3 mb-3">
+                    <div class="row g-3 mb-4">
                         <div class="col-md-4">
                             <label for="start_date" class="form-label">Tanggal Mulai</label>
                             <input type="date" id="start_date" name="start_date"
@@ -106,12 +114,12 @@
                         </div>
                     </div>
 
-                    <div class="d-flex justify-content-between pt-2">
-                        <a href="{{ route('tasks.index') }}" class="btn btn-secondary">
-                            <i class="bi bi-arrow-left"></i> Batal
+                    <div class="d-flex flex-wrap justify-content-between gap-2 pt-3 border-top">
+                        <a href="{{ route('tasks.index') }}" class="btn btn-outline-secondary">
+                            Batal
                         </a>
-                        <button type="submit" class="btn btn-primary">
-                            <i class="bi bi-save"></i> Perbarui Tugas
+                        <button type="submit" class="btn btn-primary px-4">
+                            <i class="bi bi-save me-1"></i> Perbarui Tugas
                         </button>
                     </div>
                 </form>
