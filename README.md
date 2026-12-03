@@ -14,7 +14,7 @@ Tugas Proyek Perangkat Lunak (Framework Laravel) - **Kelompok 5**
 | 2 | Muksalmina Adami | 24105111016 | Muksalminaadami| Layout & Dashboard |
 | 3 | Faisal Maulana | 24105111052 | - | CRUD Kategori & Kalender |
 | 4 | Safwal Sya'ban | 24105111052 | - | CRUD Tugas & Status Selesai |
-| 5 | Muahmmad Zuhdi | 24105111052 | - | Routing, Otentikasi, Riwayat, Dokumentasi |
+| 5 | Muahmmad Zuhdi | 24105111001 | zuhdimuhammad798-stack’s| Routing, Otentikasi, Riwayat, Dokumentasi |
 
 ## 2. Latar Belakang
 Pengelolaan tugas harian secara manual sering kali membuat jadwal terlewat, prioritas tugas tidak jelas, serta catatan kegiatan yang kurang terstruktur. Aplikasi *Personal Task Manager* ini dikembangkan untuk memudahkan pengguna dalam mencatat, mengkategorikan, menjadwalkan, serta memantau riwayat penyelesaian tugas harian secara terpusat dan efisien.
