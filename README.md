@@ -12,7 +12,7 @@ Tugas Proyek Perangkat Lunak (Framework Laravel) - **Kelompok 5**
 |---|---|---|---|---|
 | 1 | Khairul Munandar | 24105111052 | khairulmunandar | Database (migration, model, seeder) |
 | 2 | Muksalmina Adami | 24105111016 | Muksalminaadami| Layout & Dashboard |
-| 3 | Faisal Maulana | 24105111052 | - | CRUD Kategori & Kalender |
+| 3 | Faisal Maulana | 24105111026 | maulanamol79-design | CRUD Kategori & Kalender |
 | 4 | Safwal Sya'ban | 24105111027 | safwal270905 | CRUD Tugas & Status Selesai |
 | 5 | Muahmmad Zuhdi | 24105111001 | zuhdimuhammad798-stack’s| Routing, Otentikasi, Riwayat, Dokumentasi |
 
