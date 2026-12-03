@@ -12,22 +12,32 @@
     ];
 @endphp
 
-<div class="card border shadow-sm">
-    <div class="card-header bg-white d-flex justify-content-between align-items-center">
-        <a href="{{ route('calendar.index', ['month' => $prevDate->month, 'year' => $prevDate->year]) }}"
-           class="btn btn-outline-secondary btn-sm">
-            <i class="bi bi-chevron-left"></i> Bulan Sebelumnya
-        </a>
+<div class="card app-card">
+    <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <div class="d-flex align-items-center gap-2">
+            <a href="{{ route('calendar.index', ['month' => $prevDate->month, 'year' => $prevDate->year]) }}"
+               class="btn btn-outline-secondary btn-sm">
+                <i class="bi bi-chevron-left"></i>
+                <span class="d-none d-sm-inline ms-1">Sebelumnya</span>
+            </a>
+            <a href="{{ route('calendar.index', ['month' => $nextDate->month, 'year' => $nextDate->year]) }}"
+               class="btn btn-outline-secondary btn-sm">
+                <span class="d-none d-sm-inline me-1">Berikutnya</span>
+                <i class="bi bi-chevron-right"></i>
+            </a>
+        </div>
 
-        <h5 class="mb-0 fw-bold">
-            {{ $namaBulan[$currentDate->month] }} {{ $currentDate->year }}
+        <h5 class="mb-0 fw-bold text-dark d-flex align-items-center gap-2">
+            <i class="bi bi-calendar3 text-primary"></i>
+            <span>{{ $namaBulan[$currentDate->month] }} {{ $currentDate->year }}</span>
         </h5>
 
         <div class="d-flex gap-2">
-            <a href="{{ route('calendar.index') }}" class="btn btn-outline-primary btn-sm">Bulan Ini</a>
-            <a href="{{ route('calendar.index', ['month' => $nextDate->month, 'year' => $nextDate->year]) }}"
-               class="btn btn-outline-secondary btn-sm">
-                Bulan Berikutnya <i class="bi bi-chevron-right"></i>
+            <a href="{{ route('calendar.index') }}" class="btn btn-outline-primary btn-sm">
+                <i class="bi bi-calendar-check me-1"></i> Bulan Ini
+            </a>
+            <a href="{{ route('tasks.create') }}" class="btn btn-primary btn-sm">
+                <i class="bi bi-plus-lg me-1"></i> Tambah Tugas
             </a>
         </div>
     </div>
@@ -67,18 +77,23 @@
                             @endphp
 
                             <td class="{{ $isToday ? 'today-cell' : '' }}">
-                                <div class="d-flex justify-content-between align-items-center mb-1">
-                                    <span class="fw-semibold {{ $isToday ? 'badge bg-primary' : '' }}">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="calendar-day-num {{ $isToday ? 'calendar-day-today' : '' }}">
                                         {{ $dayCounter }}
                                     </span>
+                                    @if ($dayTasks->count() > 0)
+                                        <span class="text-muted" style="font-size: 0.7rem; font-weight: 600;">
+                                            {{ $dayTasks->count() }} tugas
+                                        </span>
+                                    @endif
                                 </div>
 
                                 @foreach ($dayTasks as $task)
                                     @php
                                         $itemClass = match($task->status) {
-                                            'selesai' => 'bg-success text-white',
-                                            'sedang_dikerjakan' => 'bg-primary text-white',
-                                            default => 'bg-secondary text-white',
+                                            'selesai' => 'calendar-task-selesai',
+                                            'sedang_dikerjakan' => 'calendar-task-sedang',
+                                            default => 'calendar-task-belum',
                                         };
                                     @endphp
                                     <a href="{{ route('tasks.show', $task) }}"
@@ -101,10 +116,20 @@
         </div>
     </div>
 
-    <div class="card-footer bg-white small text-muted d-flex gap-3">
-        <span><span class="badge bg-secondary">&nbsp;</span> Belum Dikerjakan</span>
-        <span><span class="badge bg-primary">&nbsp;</span> Sedang Dikerjakan</span>
-        <span><span class="badge bg-success">&nbsp;</span> Selesai</span>
+    <div class="card-footer d-flex flex-wrap align-items-center gap-3 small text-muted">
+        <span class="fw-semibold text-dark">Keterangan Status:</span>
+        <span class="d-inline-flex align-items-center gap-1">
+            <span class="rounded-circle d-inline-block" style="width: 10px; height: 10px; background: #64748b;"></span>
+            Belum Dikerjakan
+        </span>
+        <span class="d-inline-flex align-items-center gap-1">
+            <span class="rounded-circle d-inline-block" style="width: 10px; height: 10px; background: #2563eb;"></span>
+            Sedang Dikerjakan
+        </span>
+        <span class="d-inline-flex align-items-center gap-1">
+            <span class="rounded-circle d-inline-block" style="width: 10px; height: 10px; background: #10b981;"></span>
+            Selesai
+        </span>
     </div>
 </div>
 @endsection
